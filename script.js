@@ -53,6 +53,7 @@ addButtons.forEach(function (button) {
 
 });
 
+/*---ORIGINAL VERSION---
 orderList.addEventListener("click", function (event) {
   if (event.target.classList.contains("remove")) {
     const removeBtn = event.target;
@@ -74,7 +75,38 @@ orderList.addEventListener("click", function (event) {
     }
   }
 });
+*/
+orderList.addEventListener("click", function (event) {
+  const removeBtn = event.target.closest(".remove");
+  if (!removeBtn) {
+    return;
+  }
 
+  const liToRemove = removeBtn.closest("li");
+  const price = Number(removeBtn.dataset.price);
+  const nextItem = liToRemove.nextElementSibling;
+  const prevItem = liToRemove.previousElementSibling;
+  const nextButton = nextItem ? nextItem.querySelector(".remove") : null;
+  const prevButton = prevItem ? prevItem.querySelector(".remove") : null;
+
+  liToRemove.remove();
+  total = total - price;
+  itemCount = itemCount - 1;
+  totalText.textContent = "¥" + total;
+
+  if (itemCount === 0) {
+    orderList.textContent = "";
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = "Nothing added yet";
+    orderList.appendChild(empty);
+    clearButton.focus();
+  } else if (nextButton) {
+    nextButton.focus();
+  } else if (prevButton) {
+    prevButton.focus();
+  }
+});
 
 // 4. Clear the order and start again.
 function clearOrder() {
