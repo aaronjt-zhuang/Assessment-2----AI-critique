@@ -1,0 +1,208 @@
+:root {
+    --bao_blue: #0047AB;
+    --light_blue: #B8D8F5;
+    --orange: #FF8C38;
+    --beige: #F5F1E4;
+    --text: #000000;
+    --white: #FFFFFF;
+}
+
+body {
+    background: #f6f5f2;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+header {
+    background-color:var(--beige);
+    color:var(--bao_blue);
+    text-align: center;
+    padding: 24px 16px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem; 
+}
+
+header nav a {
+    margin:0 8px;
+}
+
+footer{
+    text-align: center;
+    color:var(--bao_blue);
+    padding:16px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* About page: readable line length, no styles of its own before */
+.reading {
+    max-width: 65ch;
+    line-height: 1.7;
+}
+
+.reading h2 {
+    margin-top: 32px;
+}
+
+.reading li {
+    margin-bottom: 6px;
+}
+
+h2 {
+    color:var(--bao_blue);
+}
+
+.product-grid {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.item {
+    flex: 1 1 140px;
+    min-width: 140px;
+    border-radius: 12px;
+    padding:16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background:var(--beige);
+}
+
+.icon {
+    font-size: 3rem;
+}
+
+.item h3 {
+    margin: 8px 0 4px 0;
+}
+
+.price {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--bao_blue);
+}
+
+button {
+    background-color: var(--bao_blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--orange);
+}
+
+/* Keyboard focus must always be visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+}
+
+#order {
+    background-color: var(--beige);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top:24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+input,
+select {
+    padding: 10px;
+    font-size: 1rem;
+    border:1px solid var(--light_blue);
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;   
+}
+
+/* Used by script.js to hide the message until there is something to say */
+.hidden {
+    display: none;
+}
+
+.message.success {
+    background-color: #E3F4E8;
+    color: #1E5E33;
+}
+
+.message.error {
+    background-color: #FBE4E4;
+    color: #8A1C1C;
+}
+
+@media (min-width: 768px) {
+  .shop-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  #products {
+    flex: 2;
+  }
+  #order {
+    flex: 1;
+    margin-top: 0;
+  }
+}
+
+.secondary {
+    background: #FFFFFF;
+    color: var(--bao_blue);
+    border: 2px solid var(--bao_blue);
+    margin-bottom: 12px;
+}
+
+.secondary:hover {
+    background: var(--beige);
+}
+
+.remove {
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  margin-left: 10px;
+  border-radius: 6px;
+}
+
+.remove:hover {
+  background-color: var(--bao_blue);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--bao_blue);
+  outline-offset: 2px;
+}
