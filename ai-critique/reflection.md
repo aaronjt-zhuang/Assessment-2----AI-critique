@@ -1,0 +1,9 @@
+AI helped me a lot with the main structure of this program, and it saved me lots of time. It also helped me with some tricky tasks, like choosing colours and typing the colour codes for each one.
+
+But the AI was wrong in some places. It did not adapt the colour system I set before, and it created its own new colour system instead. It also repeated a lot of code: it gave the same code again instead of adding a new method. Some of the colours it chose were also hard for users to see, because the contrast was too low.
+
+My improved prompt changed the result. I gave the AI the real parts of my HTML, script.js and style.css, like the product grid, the order list, the total and the Clear order button. I also told it to use my colour variables, use textContent instead of innerHTML, add an aria-label to the Remove button, and not change my Add, Clear or form code. After that, the AI stopped making its own page with fake products and dollar prices. It used my real #order-list and total, added a Remove button to each item, and restored "Nothing added yet" when the order was empty. The second answer fit my page better and was easier to test.
+
+Before I trust AI code, I will check my prompt first, and I will test the AI's code many times. I will also do some security checks and look for repeated code or parts that do not match my existing code.
+
+Finally, what I paste into an AI tool matters a lot. Giving the AI my original code and clear requirements helped it give a useful answer, but I cannot give it private messages, passwords or personal information. If the context is wrong or private data is pasted, the answer may be wrong, or my information is no longer under my control.
