@@ -76,6 +76,7 @@ orderList.addEventListener("click", function (event) {
   }
 });
 */
+// Remove the clicked item and move keyboard focus to the next item.
 orderList.addEventListener("click", function (event) {
   const removeBtn = event.target.closest(".remove");
   if (!removeBtn) {
@@ -95,11 +96,15 @@ orderList.addEventListener("click", function (event) {
   totalText.textContent = "¥" + total;
 
   if (itemCount === 0) {
+    /*---ORIGINAL VERSION---
     orderList.textContent = "";
     const empty = document.createElement("li");
     empty.className = "empty";
     empty.textContent = "Nothing added yet";
     orderList.appendChild(empty);
+    */
+    showEmptyOrder();
+
     clearButton.focus();
   } else if (nextButton) {
     nextButton.focus();
@@ -107,17 +112,28 @@ orderList.addEventListener("click", function (event) {
     prevButton.focus();
   }
 });
+// ADD NEW CODES : Show the empty order message again.
+function showEmptyOrder() {
+  orderList.textContent = "";
+  const empty = document.createElement("li");
+  empty.className = "empty";
+  empty.textContent = "Nothing added yet";
+  orderList.appendChild(empty);
+}
+
 
 // 4. Clear the order and start again.
 function clearOrder() {
   total = 0;
   itemCount = 0;
   totalText.textContent = "¥" + 0;
+  /*---ORIGINAL VERSION---
   orderList.textContent = "";
   const empty = document.createElement("li");
   empty.className = "empty";
   empty.textContent = "Nothing added yet";
-  orderList.appendChild(empty);
+  orderList.appendChild(empty);*/
+  showEmptyOrder();  //aviod repeatting
 }
 
 clearButton.addEventListener("click", clearOrder);
