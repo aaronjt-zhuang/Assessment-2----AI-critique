@@ -189,6 +189,7 @@ select {
     background: var(--beige);
 }
 
+/*---ORIGINAL VERSION---
 .remove {
   background-color: var(--orange);
   color: var(--white);
@@ -200,6 +201,20 @@ select {
 
 .remove:hover {
   background-color: var(--bao_blue);
+}
+*/
+.remove {
+  background-color: var(--bao_blue); /*change the color*/
+  color: var(--white);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  margin-left: 10px;
+  border-radius: 6px;
+}
+
+.remove:hover {
+  background-color: var(--orange);
+  color: var(--text); /*change the color*/
 }
 
 .remove:focus-visible {
